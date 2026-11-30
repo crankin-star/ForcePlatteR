@@ -120,13 +120,19 @@ plot.fft_filtered_df <- function(output, component = c("Fz", "Fx", "Fy", "Mz", "
 
 # Butter filters ----------------------------------------------------------
 
+#' Apply a Butterworth filter to a dataframe
+#'
+#' @param df The dataframe to filter (Time will be ignored)
+#' @param sampling_frequency frames per second on the sensor
+#' @param name description
+#' @export
 butter_filter <- function(df, sampling_frequency = 2500, frequency_cutoff = 100){
   # Create Butterworth filter
   bf <- signal::butter(4, frequency_cutoff / (sampling_frequency / 2), type = "low")
 
   time <- df$Time %||% df$time
   datacols <- df[, !colnames(df) %in% c("Time", "time")]
-  lapply(datacols, \(x) signal::filtfilt(bf, x))
+  datacols <- lapply(datacols, \(x) as.numeric(signal::filtfilt(bf, x)))
 
-  return(data.frame(time, datacols))
+  return(data.frame(Time = time, datacols))
 }
