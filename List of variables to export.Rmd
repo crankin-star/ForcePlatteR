@@ -1,0 +1,24 @@
+## Variables to export 
+
+- wieght
+- mass
+- leap duration (range and length visually defined, COM based; can eventually get details from 3D kinematics)
+- pushoff duration (lowest COM to bat off plate)
+- crouch duration (starts going down to lowest COM)
+- peak vertical force
+- time to peak force (ms, defined by forces)
+- peak vertical divided by weight (bodyweight units)
+- average pushoff force (mean of force vector, limits defined by pushoff duration range)
+- average pushoff force divided by weight
+- average rate of force development (essentially jerk)
+- net vertical impulse
+- vertical velocity at takeoff
+- average velocity at takeoff (ATV)
+- COM pushoff displacement
+- predicted ballistic jump height
+- peak mechanical power (watts per kilogram)
+- average mechanical power  (watts per kilogram)
+- total mechanical work
+- average mechanical work
+
+- csv or txt with bat metadata and all force traces and scaled to 100% (normalize time)
