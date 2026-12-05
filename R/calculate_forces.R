@@ -24,7 +24,17 @@ calculate_forces <- function(df, S, offset = 0) {
 #' Plotting for force_output objects
 #' @exportS3Method base::plot
 #' @export
-plot.force_output <- function(x, component = c("Fz", "Fx", "Fy", "Mz", "Mx", "My"), ...) {
-  match.arg(component)
-  plot(x[["Time"]], x[[component]], type = "l", xlab = "Time (s)", ylab = component, ...)
+plot.force_output <- function(x, component = c("forces", "moments", "Fz", "Fx", "Fy", "Mz", "Mx", "My", "all"), ...) {
+  component <- match.arg(component)
+  time <- x$Time %||% x$time
+
+  if (component == "forces") {
+    matplot(x = time, y = x[, c("Fx", "Fy", "Fz")], type = "l", ylab = "Forces (N)", xlab = "Time (s)", ...)
+  } else if (component == "moment") {
+    matplot(x = time, y = x[, c("Mx", "My", "Mz")], type = "l", ylab = "Moments (Nm)", xlab = "Time (s)", ...)
+  } else if (component == "all") {
+    matplot(x = time, y = x[, c("Fx", "Fy", "Fz", "Mx", "My", "Mz")], type = "l", ylab = "Forces (N) and Moments (Nm)", xlab = "Time (s)", ...)
+  } else {
+    plot(x[["Time"]], x[[component]], type = "l", xlab = "Time (s)", ylab = component, ...)
+  }
 }

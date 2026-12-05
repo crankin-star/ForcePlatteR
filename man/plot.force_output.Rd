@@ -4,7 +4,11 @@
 \alias{plot.force_output}
 \title{Plotting for force_output objects}
 \usage{
-\method{plot}{force_output}(x, component = c("Fz", "Fx", "Fy", "Mz", "Mx", "My"), ...)
+\method{plot}{force_output}(
+  x,
+  component = c("forces", "moments", "Fz", "Fx", "Fy", "Mz", "Mx", "My", "all"),
+  ...
+)
 }
 \description{
 Plotting for force_output objects

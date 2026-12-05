@@ -98,9 +98,10 @@ read_config <- function(fp) {
     sapply(meta, `[`, 1)
   )
 
-  output$S <-
-    gsub("COEFFROW[0-9]:", "", x = lines[9]) |>
-    read.table(text = _, sep = ",")
+  output$S <- read.table(
+    text = gsub("COEFFROW[0-9]:", "", x = lines[9]),
+    sep = ","
+    )
   names(output$S) <- paste0("S", 1:8)
 
   class(output) <- "acl"
