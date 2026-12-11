@@ -69,6 +69,27 @@ print.au2 <- function(x, ...) {
   )
 }
 
+#' Plot channels in au2 objects
+#' @exportS3Method base::plot
+plot.au2 <- function(x, add_legend = TRUE, legend_position = "topleft", ...){
+  df <- x$data
+  matplot(
+    data_cols <- df[, colnames(df) != "Time"],
+    type = 'l',
+    main = "Channel outputs (Volts)",
+    ...
+    )
+  if (add_legend){
+    legend(
+      legend_position,
+      colnames(data_cols),
+      col=seq_len(ncol(data_cols)),
+      cex=0.8,
+      fill=seq_len(ncol(data_cols))
+    )
+  }
+}
+
 
 #' Read calibration file
 #'

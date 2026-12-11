@@ -7,7 +7,7 @@
 #'
 #' @returns a force_output object with forces and moments measured.
 #' @export
-calculate_forces <- function(df, S, offset = 0) {
+calculate_forces <- function(df, S, offset = 0, correct_lbs_to_N = TRUE) {
   time <- df$Time
   df <- subset(df, select = -Time) |> as.matrix()
 
@@ -15,6 +15,11 @@ calculate_forces <- function(df, S, offset = 0) {
   S <- as.matrix(S)
 
   result <- (df %*% t(S)) |> as.data.frame()
+
+  if (correct_lbs_to_N){
+    result <- result * 4.45
+  }
+
   result <- cbind(time, result)
   colnames(result) <- c("Time", "Fx", "Fy", "Fz", "Mx", "My", "Mz")
   class(result) <- c("force_output", "data.frame")

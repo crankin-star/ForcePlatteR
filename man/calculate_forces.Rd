@@ -5,7 +5,7 @@
 \title{Use the matrix cross product to calculate forces from channel inputs and a
 calibration input file.}
 \usage{
-calculate_forces(df, S, offset = 0)
+calculate_forces(df, S, offset = 0, correct_lbs_to_N = TRUE)
 }
 \arguments{
 \item{df}{dataframe of channel inputs (including time)}
