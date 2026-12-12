@@ -6,6 +6,7 @@
 #' @param data A data frame containing the data to plot.
 #' @param x Character string specifying the x-axis column.
 #' @param y Character string specifying the y-axis column.
+#' @param viewer string specifying whether to open the GUI in a popup dialog or the browser.
 #' @param title Title displayed above the selection interface.
 #'
 #' @return A list containing lower, upper, width, and method.
@@ -44,7 +45,8 @@ select_range_gui <- function(data, x, y,
     )
   }
 
-  if (length(viewer) > 1) viewer <- viewer[1]
+  # if (length(viewer) > 1) viewer <- viewer
+  viewer <- match.arg(viewer)
   if (!viewer %in% c("dialog", "browser")) {
     stop("`viewer` must be one of dialog or browser")
   }

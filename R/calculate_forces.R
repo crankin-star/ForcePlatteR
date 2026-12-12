@@ -4,6 +4,7 @@
 #' @param df dataframe of channel inputs (including time)
 #' @param S The calibration matrix
 #' @param offset offset of channel inputs from zero.
+#' @param correct_lbs_to_N multiply the resulting forces by 4.45 to convert pound forces to Newtons
 #'
 #' @returns a force_output object with forces and moments measured.
 #' @export
@@ -27,6 +28,9 @@ calculate_forces <- function(df, S, offset = 0, correct_lbs_to_N = TRUE) {
 }
 
 #' Plotting for force_output objects
+#' @param x the force_output object to plot
+#' @param component Which component to plot. "forces" plots Fx,Fy,Fz. "moments" plots Mx,My,Mz. "all" plots both. An individual component plots just that component.
+#' @param ... arguments passed to plot or matplot (then plot in turn)
 #' @exportS3Method base::plot
 #' @export
 plot.force_output <- function(x, component = c("forces", "moments", "Fz", "Fx", "Fy", "Mz", "Mx", "My", "all"), ...) {

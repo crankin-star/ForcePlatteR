@@ -52,6 +52,7 @@ read_au2 <- function(fp, n_channel = 8, write_data = FALSE) {
 }
 
 #' Nice printing for au2 objects
+#' @param x The au2 object to print
 #' @exportS3Method base::print
 print.au2 <- function(x, ...) {
   print(glue::glue(
@@ -70,6 +71,10 @@ print.au2 <- function(x, ...) {
 }
 
 #' Plot channels in au2 objects
+#' @param x The au2 object to plot.
+#' @param add_legend include a legend for each channel
+#' @param legend_position position to place the legend.
+#' @param ... Other arguments to be passed on to matplot
 #' @exportS3Method base::plot
 plot.au2 <- function(x, add_legend = TRUE, legend_position = "topleft", ...){
   df <- x$data
