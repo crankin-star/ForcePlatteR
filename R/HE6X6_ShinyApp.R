@@ -1,8 +1,6 @@
-
-HE6x6_gui <- function(){
+HE6x6_gui <- function() {
   HE6X6_ui <- shiny::fluidPage(
     shiny::titlePanel("Plot Z-Force Data"),
-
     shiny::sidebarLayout(
       shiny::sidebarPanel(
         shiny::fileInput("file", "Choose Force File", accept = ".au2"),
@@ -11,7 +9,6 @@ HE6x6_gui <- function(){
         shiny::selectInput("xcol", "X-Axis Variable", choices = NULL),
         shiny::selectInput("ycol", "Y-Axis Variable", choices = NULL),
         shiny::hr(),
-
         shiny::radioButtons(
           "brush_mode",
           "Drag Action:",
@@ -24,9 +21,7 @@ HE6x6_gui <- function(){
           ),
           selected = "zoom"
         ),
-
         shiny::helpText("Select a mode above, then click and drag across the plot. Double-click anywhere to reset zoom."),
-
         shiny::fluidRow(
           shiny::column(6, shiny::actionButton("reset_zoom", "Reset Zoom", width = "100%")),
           shiny::column(6, shiny::actionButton("clear_regions", "Clear Regions", width = "100%"))
@@ -43,7 +38,6 @@ HE6x6_gui <- function(){
         shiny::hr(),
         shiny::downloadButton("download_forces", "Download Transformed Forces (.csv)", width = "100%")
       ),
-
       shiny::mainPanel(
         shiny::plotOutput(
           "plot",
@@ -55,7 +49,6 @@ HE6x6_gui <- function(){
   )
 
   HE6X6_server <- function(input, output, session) {
-
     ranges <- shiny::reactiveValues(x = NULL)
     regions <- shiny::reactiveValues(
       offset = NULL,
@@ -149,8 +142,12 @@ HE6x6_gui <- function(){
       )
     })
 
-    shiny::observeEvent(input$plot_dblclick, { ranges$x <- NULL })
-    shiny::observeEvent(input$reset_zoom, { ranges$x <- NULL })
+    shiny::observeEvent(input$plot_dblclick, {
+      ranges$x <- NULL
+    })
+    shiny::observeEvent(input$reset_zoom, {
+      ranges$x <- NULL
+    })
 
     shiny::observeEvent(input$clear_regions, {
       regions$offset <- NULL
@@ -169,50 +166,76 @@ HE6x6_gui <- function(){
         ggplot2::labs(x = input$xcol, y = input$ycol)
 
       if (!is.null(regions$offset)) {
-        p <- p + ggplot2::annotate("rect", xmin = regions$offset[1], xmax = regions$offset[2],
-                          ymin = -Inf, ymax = Inf, fill = "forestgreen", alpha = 0.2)
+        p <- p + ggplot2::annotate("rect",
+          xmin = regions$offset[1], xmax = regions$offset[2],
+          ymin = -Inf, ymax = Inf, fill = "forestgreen", alpha = 0.2
+        )
       }
       if (!is.null(regions$weight)) {
-        p <- p + ggplot2::annotate("rect", xmin = regions$weight[1], xmax = regions$weight[2],
-                          ymin = -Inf, ymax = Inf, fill = "darkorange", alpha = 0.2)
+        p <- p + ggplot2::annotate("rect",
+          xmin = regions$weight[1], xmax = regions$weight[2],
+          ymin = -Inf, ymax = Inf, fill = "darkorange", alpha = 0.2
+        )
       }
       if (!is.null(regions$pre_drift)) {
-        p <- p + ggplot2::annotate("rect", xmin = regions$pre_drift[1], xmax = regions$pre_drift[2],
-                          ymin = -Inf, ymax = Inf, fill = "purple", alpha = 0.2)
+        p <- p + ggplot2::annotate("rect",
+          xmin = regions$pre_drift[1], xmax = regions$pre_drift[2],
+          ymin = -Inf, ymax = Inf, fill = "purple", alpha = 0.2
+        )
       }
       if (!is.null(regions$post_drift)) {
-        p <- p + ggplot2::annotate("rect", xmin = regions$post_drift[1], xmax = regions$post_drift[2],
-                          ymin = -Inf, ymax = Inf, fill = "darkred", alpha = 0.2)
+        p <- p + ggplot2::annotate("rect",
+          xmin = regions$post_drift[1], xmax = regions$post_drift[2],
+          ymin = -Inf, ymax = Inf, fill = "darkred", alpha = 0.2
+        )
       }
       p
     })
 
     output$offset_coords <- shiny::renderText({
-      if (is.null(regions$offset)) return("Not selected yet.")
-      paste0("min_x_offset: ", round(regions$offset[1], 4), "\n",
-             "max_x_offset: ", round(regions$offset[2], 4))
+      if (is.null(regions$offset)) {
+        return("Not selected yet.")
+      }
+      paste0(
+        "min_x_offset: ", round(regions$offset[1], 4), "\n",
+        "max_x_offset: ", round(regions$offset[2], 4)
+      )
     })
 
     output$weight_coords <- shiny::renderText({
-      if (is.null(regions$weight)) return("Not selected yet.")
-      paste0("min_x_weight: ", round(regions$weight[1], 4), "\n",
-             "max_x_weight: ", round(regions$weight[2], 4))
+      if (is.null(regions$weight)) {
+        return("Not selected yet.")
+      }
+      paste0(
+        "min_x_weight: ", round(regions$weight[1], 4), "\n",
+        "max_x_weight: ", round(regions$weight[2], 4)
+      )
     })
 
     output$pre_drift_coords <- shiny::renderText({
-      if (is.null(regions$pre_drift)) return("Not selected yet.")
-      paste0("min_x_pre_drift: ", round(regions$pre_drift[1], 4), "\n",
-             "max_x_pre_drift: ", round(regions$pre_drift[2], 4))
+      if (is.null(regions$pre_drift)) {
+        return("Not selected yet.")
+      }
+      paste0(
+        "min_x_pre_drift: ", round(regions$pre_drift[1], 4), "\n",
+        "max_x_pre_drift: ", round(regions$pre_drift[2], 4)
+      )
     })
 
     output$post_drift_coords <- shiny::renderText({
-      if (is.null(regions$post_drift)) return("Not selected yet.")
-      paste0("min_x_post_drift: ", round(regions$post_drift[1], 4), "\n",
-             "max_x_post_drift: ", round(regions$post_drift[2], 4))
+      if (is.null(regions$post_drift)) {
+        return("Not selected yet.")
+      }
+      paste0(
+        "min_x_post_drift: ", round(regions$post_drift[1], 4), "\n",
+        "max_x_post_drift: ", round(regions$post_drift[2], 4)
+      )
     })
 
     output$meta_status <- shiny::renderText({
-      if (is.null(input$meta)) return("No metadata loaded.")
+      if (is.null(input$meta)) {
+        return("No metadata loaded.")
+      }
       shiny::req(exists("metadata_df", envir = .GlobalEnv))
       paste0("Loaded metadata_df (", nrow(metadata_df), " rows x ", ncol(metadata_df), " cols)")
     })
@@ -220,7 +243,7 @@ HE6x6_gui <- function(){
     # 4th-order zero-lag low-pass Butterworth filter (fs = 2500 Hz)
     apply_butterworth <- function(mat, cutoff = 100, fs = 2500, order = 4) {
       nyq <- fs / 2
-      bf  <- signal::butter(order, cutoff / nyq, type = "low")
+      bf <- signal::butter(order, cutoff / nyq, type = "low")
       apply(mat, 2, function(col) as.numeric(signal::filtfilt(bf$b, bf$a, col)))
     }
 
@@ -257,7 +280,8 @@ HE6x6_gui <- function(){
       message("Applied calibration matrix")
 
       smoothed_F <- apply_butterworth(
-        calibrated_F, cutoff = 100, fs = 2500, order = 4
+        calibrated_F,
+        cutoff = 100, fs = 2500, order = 4
       )
       message("Applied Butterworth filter")
 
@@ -275,7 +299,6 @@ HE6x6_gui <- function(){
         length(regions$post_drift) == 2
 
       if (has_pre) {
-
         # Identify samples within pre-drift region
         pre_idx <- time >= min(regions$pre_drift) &
           time <= max(regions$pre_drift)
@@ -285,7 +308,6 @@ HE6x6_gui <- function(){
         }
 
         if (has_post) {
-
           # Identify samples within post-drift region
           post_idx <- time >= min(regions$post_drift) &
             time <= max(regions$post_drift)
@@ -311,9 +333,7 @@ HE6x6_gui <- function(){
           drift <- driftslope * time + driftintercept
 
           message("Drift correction: using pre-drift and post-drift regions.")
-
         } else {
-
           # Fit a linear regression using only the pre-drift region
           pre_data <- data.frame(
             Time = time[pre_idx],
@@ -333,11 +353,8 @@ HE6x6_gui <- function(){
 
         # Subtract estimated drift from Fz
         smoothed_F[, 3] <- fz - drift
-
       } else {
-
         message("Drift correction skipped: no pre-drift region selected.")
-
       }
 
 
@@ -357,7 +374,6 @@ HE6x6_gui <- function(){
 
       # Return dataframe for Shiny download handler
       return(result_df)
-
     })
 
 
@@ -373,5 +389,5 @@ HE6x6_gui <- function(){
   }
 
 
-  shiny::shinyApp(HE6X6_ui,HE6X6_server)
+  shiny::shinyApp(HE6X6_ui, HE6X6_server)
 }

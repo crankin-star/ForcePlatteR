@@ -71,21 +71,21 @@ print.au2 <- function(x, ...) {
 
 #' Plot channels in au2 objects
 #' @exportS3Method base::plot
-plot.au2 <- function(x, add_legend = TRUE, legend_position = "topleft", ...){
+plot.au2 <- function(x, add_legend = TRUE, legend_position = "topleft", ...) {
   df <- x$data
   matplot(
     data_cols <- df[, colnames(df) != "Time"],
-    type = 'l',
+    type = "l",
     main = "Channel outputs (Volts)",
     ...
-    )
-  if (add_legend){
+  )
+  if (add_legend) {
     legend(
       legend_position,
       colnames(data_cols),
-      col=seq_len(ncol(data_cols)),
-      cex=0.8,
-      fill=seq_len(ncol(data_cols))
+      col = seq_len(ncol(data_cols)),
+      cex = 0.8,
+      fill = seq_len(ncol(data_cols))
     )
   }
 }
@@ -122,7 +122,7 @@ read_config <- function(fp) {
   output$S <- read.table(
     text = gsub("COEFFROW[0-9]:", "", x = lines[9]),
     sep = ","
-    )
+  )
   names(output$S) <- paste0("S", 1:8)
 
   class(output) <- "acl"

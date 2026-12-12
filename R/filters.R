@@ -1,4 +1,3 @@
-
 # low-pass fft ------------------------------------------------------------
 
 #' Apply a low-pass Fourier filter to a vector
@@ -126,7 +125,7 @@ plot.fft_filtered_df <- function(output, component = c("Fz", "Fx", "Fy", "Mz", "
 #' @param sampling_frequency frames per second on the sensor
 #' @param name description
 #' @export
-butter_filter <- function(df, sampling_frequency = 2500, frequency_cutoff = 100){
+butter_filter <- function(df, sampling_frequency = 2500, frequency_cutoff = 100) {
   # Create Butterworth filter
   bf <- signal::butter(4, frequency_cutoff / (sampling_frequency / 2), type = "low")
 

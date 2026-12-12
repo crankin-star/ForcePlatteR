@@ -16,7 +16,7 @@ calculate_forces <- function(df, S, offset = 0, correct_lbs_to_N = TRUE) {
 
   result <- (df %*% t(S)) |> as.data.frame()
 
-  if (correct_lbs_to_N){
+  if (correct_lbs_to_N) {
     result <- result * 4.45
   }
 

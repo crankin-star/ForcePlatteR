@@ -284,7 +284,7 @@ point) or highlight an area. Use the buttons to the left to select mode.",
 #' @param df The data.frame to be modified.
 #' @param offset_interval the range of time periods to use to calculate offsets. Must have an `upper` and `lower` values.
 #' @export
-apply_offsets <- function(df, offset_interval){
+apply_offsets <- function(df, offset_interval) {
   if (!"Time" %in% colnames(df)) stop("df does not have a time column")
   if (is.null(offset_interval$upper) || is.null(offset_interval$lower)) stop("Invalid offset_interval: one of offset_interval$upper or offset_interval$lower does not exist")
 
@@ -293,5 +293,3 @@ apply_offsets <- function(df, offset_interval){
   df[-1] <- sweep(df[-1], 2, offset, `-`)
   return(df)
 }
-
-
