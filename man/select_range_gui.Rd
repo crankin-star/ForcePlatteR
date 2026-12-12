@@ -19,6 +19,8 @@ select_range_gui(
 
 \item{y}{Character string specifying the y-axis column.}
 
+\item{viewer}{string specifying whether to open the GUI in a popup dialog or the browser.}
+
 \item{title}{Title displayed above the selection interface.}
 }
 \value{

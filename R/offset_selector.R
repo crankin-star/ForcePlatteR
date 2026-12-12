@@ -286,7 +286,7 @@ point) or highlight an area. Use the buttons to the left to select mode.",
 #' @param df The data.frame to be modified.
 #' @param offset_interval the range of time periods to use to calculate offsets. Must have an `upper` and `lower` values.
 #' @export
-apply_offsets <- function(df, offset_interval){
+apply_offsets <- function(df, offset_interval) {
   if (!"Time" %in% colnames(df)) stop("df does not have a time column")
   if (is.null(offset_interval$upper) || is.null(offset_interval$lower)) stop("Invalid offset_interval: one of offset_interval$upper or offset_interval$lower does not exist")
 
@@ -296,4 +296,25 @@ apply_offsets <- function(df, offset_interval){
   return(df)
 }
 
+#' Get a specified time range from a data.frame.
+#' @param df the dataframe to select values from
+#' @param range a list of values with a named upper and lower limit (takes priority over upper and lower arguments)
+#' @param upper the upper value to filter for
+#' @param lower the lower value to filter for
+get_time_range <- function(df, range = NULL, upper = NULL, lower = NULL) {
+  if (!"Time" %in% colnames(df) && !"time" %in% colnames(df)) {
+    stop("df does not include a Time column for filtering.")
+    }
 
+  if ("time" %in% colnames(df)) {
+    names(df)[names(df) == "time"] <- "Time"
+  }
+
+  if (!is.null(range)) {
+    return(df[df$Time < range$upper & df$Time > range$lower, ])
+  } else if (!is.null(upper) && !is.null(lower)) {
+    return(df[df$Time < upper & df$Time > lower, ])
+  } else {
+    stop("You must provide either a range variable (including upper and lower limits) or BOTH a separate upper and lower value.")
+  }
+}

@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 <!-- badges: end -->
 
-The goal of ForcePlatteR is to ...
+The goal of ForcePlatteR is to simplify processing force plate data from comparative experiments as performed in the Granatosky lab (University of Tennessee Knoxville).
 
 ## Installation
 
@@ -30,9 +30,11 @@ This package is not currently published to CRAN, but you can install the develop
 pak::pak("crankin-star/ForcePlatteR")
 ```
 
+To contribute (e.g. by adding a function to solve a common problem we come across or fix a bug that you find), clone this repository, add the necessary code, and push the changes to github.
+
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+This is a basic example with placing masses on the force plate and taking them back off:
 
 ```{r example}
 library(ForcePlatteR)
@@ -49,7 +51,7 @@ df[-1] <- sweep(df[-1], 2, offset, `-`) # excluding time column
 
 forces <- calculate_forces(df, S)
 
-# plot.force_output(forces, component = "Fz")
+plot(forces)
 ```
 
 ## Typical workflow
@@ -80,23 +82,12 @@ offset_interval <- select_range_gui(
   x = "Time", y = "Ch.00",
   viewer = "browser"
 )
-offset <- df[df$Time < offset_interval$upper & df$Time > offset_interval$lower, -1] |>
-  colMeans()
-df[-1] <- sweep(df[-1], 2, offset, `-`)
-
-weight_interval <- select_range_gui(
-  df,
-  x = "Time",
-  y = "Ch.00",
-  viewer = "browser"
-)
+df <- apply_offsets(df, offset_interval)
 ```
 
 ```{r, echo = FALSE}
 offset_interval <- list(lower = 1.3412, upper = 2.4084)
-offset <- df[df$Time < offset_interval$upper & df$Time > offset_interval$lower, -1] |>
-  colMeans()
-df[-1] <- sweep(df[-1], 2, offset, `-`)
+df <- apply_offsets(df, offset_interval)
 ```
 
 
@@ -105,6 +96,20 @@ df[-1] <- sweep(df[-1], 2, offset, `-`)
 ```{r}
 forces <- calculate_forces(df, S)
 ```
+
+```{r eval=FALSE}
+weight_interval <- select_range_gui(
+  forces,
+  x = "Time",
+  y = "Fz",
+  viewer = "browser"
+)
+weight_interval <- list(upper = 4, lower = 3)
+
+# Calculate weight
+get_time_range(forces, weight_interval)$Fz |> mean()
+```
+
 
 5. Filter high frequencies.
 
@@ -123,6 +128,7 @@ head(filtered_forces)
 6. Visualize and analyze as needed.
 
 ```{r}
+plot(filtered_forces)
 plot(filtered_forces, component = "Fz")
 ```
 
@@ -134,7 +140,7 @@ plot(filtered_forces, component = "Fz")
 - select weight
 - select drift range (two ranges: latest zero before action and first zero afterwards)
 - calculations happen in the background
-- download csv/xlsx with forces (and maybe add a checkbox to include moments)
+- download csv/xlsx with forces (and maybe add a checkbox to include moments?)
 
 ## TODOs
 

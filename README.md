@@ -9,7 +9,9 @@
 
 <!-- badges: end -->
 
-The goal of ForcePlatteR is to …
+The goal of ForcePlatteR is to simplify processing force plate data from
+comparative experiments as performed in the Granatosky lab (University
+of Tennessee Knoxville).
 
 ## Installation
 
@@ -22,9 +24,14 @@ with:
 pak::pak("crankin-star/ForcePlatteR")
 ```
 
+To contribute (e.g. by adding a function to solve a common problem we
+come across or fix a bug that you find), clone this repository, add the
+necessary code, and push the changes to github.
+
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+This is a basic example with placing masses on the force plate and
+taking them back off:
 
 ``` r
 library(ForcePlatteR)
@@ -75,8 +82,10 @@ df[-1] <- sweep(df[-1], 2, offset, `-`) # excluding time column
 
 forces <- calculate_forces(df, S)
 
-# plot.force_output(forces, component = "Fz")
+plot(forces)
 ```
+
+<img src="man/figures/README-example-1.png" alt="" width="100%" />
 
 ## Typical workflow
 
@@ -123,22 +132,26 @@ offset_interval <- select_range_gui(
   x = "Time", y = "Ch.00",
   viewer = "browser"
 )
-offset <- df[df$Time < offset_interval$upper & df$Time > offset_interval$lower, -1] |>
-  colMeans()
-df[-1] <- sweep(df[-1], 2, offset, `-`)
-
-weight_interval <- select_range_gui(
-  df,
-  x = "Time",
-  y = "Ch.00",
-  viewer = "browser"
-)
+df <- apply_offsets(df, offset_interval)
 ```
 
 4.  Calculate forces
 
 ``` r
 forces <- calculate_forces(df, S)
+```
+
+``` r
+weight_interval <- select_range_gui(
+  forces,
+  x = "Time",
+  y = "Fz",
+  viewer = "browser"
+)
+weight_interval <- list(upper = 4, lower = 3)
+
+# Calculate weight
+get_time_range(forces, weight_interval)$Fz |> mean()
 ```
 
 5.  Filter high frequencies.
@@ -150,39 +163,36 @@ forces[, colnames(forces) != "Time"] |>
   do.call(cbind, args = _) |>
   as.data.frame() |>
   head()
-#>             Fx          Fy          Fz          Mx          My          Mz
-#> 1 -0.008938216 0.006932714 -0.01264460 -0.04971790 -0.01061717 -0.01292663
-#> 2 -0.009157567 0.006737937 -0.01277394 -0.05184453 -0.01113205 -0.01370721
-#> 3 -0.009327472 0.006541273 -0.01288451 -0.05395237 -0.01166320 -0.01450106
-#> 4 -0.009448941 0.006343597 -0.01297629 -0.05603771 -0.01220978 -0.01530658
-#> 5 -0.009523146 0.006145767 -0.01304930 -0.05809689 -0.01277085 -0.01612218
-#> 6 -0.009551406 0.005948616 -0.01310365 -0.06012639 -0.01334543 -0.01694617
+#>            Fx         Fy          Fz         Mx          My          Mz
+#> 1 -0.03977506 0.03085058 -0.05626845 -0.2212446 -0.04724640 -0.05752350
+#> 2 -0.04075117 0.02998382 -0.05684403 -0.2307081 -0.04953760 -0.06099711
+#> 3 -0.04150725 0.02910866 -0.05733607 -0.2400881 -0.05190125 -0.06452971
+#> 4 -0.04204779 0.02822901 -0.05774448 -0.2493678 -0.05433351 -0.06811430
+#> 5 -0.04237800 0.02734866 -0.05806940 -0.2585312 -0.05683027 -0.07174368
+#> 6 -0.04250376 0.02647134 -0.05831124 -0.2675624 -0.05938716 -0.07541045
 # OR
 filtered_forces <- low_pass_fourier(forces)
 head(filtered_forces)
-#>          time          Fx         Fy          Fz         Mx          My
-#> 0       0e+00 -0.08718767 0.04866400 -0.04385037 0.02338917 -0.04395054
-#> 1       2e-04 -0.09146666 0.05061507 -0.04549293 0.02570775 -0.04567678
-#> 2       4e-04 -0.09569242 0.05259106 -0.04706135 0.02807487 -0.04732782
-#> 3       6e-04 -0.09985709 0.05458679 -0.04855396 0.03048378 -0.04890155
-#> 4       8e-04 -0.10395304 0.05659702 -0.04996936 0.03292761 -0.05039609
-#> 5       1e-03 -0.10797286 0.05861649 -0.05130644 0.03539945 -0.05180990
-#>                 Mz
-#> 0       0.04943003
-#> 1       0.05149526
-#> 2       0.05358042
-#> 3       0.05567970
-#> 4       0.05778729
-#> 5       0.05989736
+#>          time         Fx        Fy         Fz        Mx         My        Mz
+#> 0       0e+00 -0.3879851 0.2165548 -0.1951342 0.1040818 -0.1955799 0.2199636
+#> 1       2e-04 -0.4070267 0.2252371 -0.2024436 0.1143995 -0.2032617 0.2291539
+#> 2       4e-04 -0.4258313 0.2340302 -0.2094230 0.1249332 -0.2106088 0.2384328
+#> 3       6e-04 -0.4443641 0.2429112 -0.2160651 0.1356528 -0.2176119 0.2477747
+#> 4       8e-04 -0.4625910 0.2518568 -0.2223636 0.1465279 -0.2242626 0.2571534
+#> 5       1e-03 -0.4804792 0.2608434 -0.2283136 0.1575276 -0.2305540 0.2665433
 ```
 
 6.  Visualize and analyze as needed.
 
 ``` r
-plot(filtered_forces, component = "Fz")
+plot(filtered_forces)
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
+
+``` r
+plot(filtered_forces, component = "Fz")
+```
 
 ## Full GUI process
 
@@ -193,7 +203,7 @@ plot(filtered_forces, component = "Fz")
   zero afterwards)
 - calculations happen in the background
 - download csv/xlsx with forces (and maybe add a checkbox to include
-  moments)
+  moments?)
 
 ## TODOs
 

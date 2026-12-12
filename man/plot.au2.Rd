@@ -6,6 +6,15 @@
 \usage{
 \method{plot}{au2}(x, add_legend = TRUE, legend_position = "topleft", ...)
 }
+\arguments{
+\item{x}{The au2 object to plot.}
+
+\item{add_legend}{include a legend for each channel}
+
+\item{legend_position}{position to place the legend.}
+
+\item{...}{Other arguments to be passed on to matplot}
+}
 \description{
 Plot channels in au2 objects
 }
