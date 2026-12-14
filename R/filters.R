@@ -47,7 +47,7 @@ low_pass_fourier.default <- function(x, time, cutoff = 60) {
 #' @exportS3Method ForcePlatteR::low_pass_fourier
 low_pass_fourier.data.frame <- function(df, cutoff = 60) {
   time <- df$Time %||% df$time
-  data_cols <- df[, colnames(df) != "Time"] |> as.matrix()
+  data_cols <- as.matrix(df[, colnames(df) != "Time"])
   N <- length(time)
   f <- 1 / (time[2] - time[1])
 
@@ -62,9 +62,8 @@ low_pass_fourier.data.frame <- function(df, cutoff = 60) {
   m[idx, ] <- 0
   m[N + 1 - idx, ] <- 0
 
-  x2 <- fft(m, inverse = TRUE) |>
-    Re() |>
-    as.data.frame() / nrow(m)
+  x2 <- Re(fft(m, inverse = TRUE))
+  x2 <- as.data.frame(x2) / nrow(m)
 
   x2 <- cbind(time, x2)
 
@@ -131,7 +130,7 @@ butter_filter <- function(df, sampling_frequency = 2500, frequency_cutoff = 100)
 
   time <- df$Time %||% df$time
   datacols <- df[, !colnames(df) %in% c("Time", "time")]
-  datacols <- lapply(datacols, \(x) as.numeric(signal::filtfilt(bf, x)))
+  datacols <- lapply(datacols, function(x) as.numeric(signal::filtfilt(bf, x)))
 
   return(data.frame(Time = time, datacols))
 }

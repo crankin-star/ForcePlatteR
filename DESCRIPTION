@@ -12,8 +12,12 @@ Imports:
     signal,
     stringr
 Suggests:
+    dplyr,
+    ggplot2,
     htmlwidgets,
     plotly,
+    readr,
+    readxl,
     shiny
 Encoding: UTF-8
 LazyData: true
