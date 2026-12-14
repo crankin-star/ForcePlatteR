@@ -10,6 +10,13 @@
   ...
 )
 }
+\arguments{
+\item{x}{the force_output object to plot}
+
+\item{component}{Which component to plot. "forces" plots Fx,Fy,Fz. "moments" plots Mx,My,Mz. "all" plots both. An individual component plots just that component.}
+
+\item{...}{arguments passed to plot or matplot (then plot in turn)}
+}
 \description{
 Plotting for force_output objects
 }

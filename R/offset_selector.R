@@ -6,6 +6,7 @@
 #' @param data A data frame containing the data to plot.
 #' @param x Character string specifying the x-axis column.
 #' @param y Character string specifying the y-axis column.
+#' @param viewer string specifying whether to open the GUI in a popup dialog or the browser.
 #' @param title Title displayed above the selection interface.
 #'
 #' @return A list containing lower, upper, width, and method.
@@ -44,7 +45,8 @@ select_range_gui <- function(data, x, y,
     )
   }
 
-  if (length(viewer) > 1) viewer <- viewer[1]
+  # if (length(viewer) > 1) viewer <- viewer
+  viewer <- match.arg(viewer)
   if (!viewer %in% c("dialog", "browser")) {
     stop("`viewer` must be one of dialog or browser")
   }
@@ -292,4 +294,27 @@ apply_offsets <- function(df, offset_interval) {
   offset <- colMeans(vals)
   df[-1] <- sweep(df[-1], 2, offset, `-`)
   return(df)
+}
+
+#' Get a specified time range from a data.frame.
+#' @param df the dataframe to select values from
+#' @param range a list of values with a named upper and lower limit (takes priority over upper and lower arguments)
+#' @param upper the upper value to filter for
+#' @param lower the lower value to filter for
+get_time_range <- function(df, range = NULL, upper = NULL, lower = NULL) {
+  if (!"Time" %in% colnames(df) && !"time" %in% colnames(df)) {
+    stop("df does not include a Time column for filtering.")
+    }
+
+  if ("time" %in% colnames(df)) {
+    names(df)[names(df) == "time"] <- "Time"
+  }
+
+  if (!is.null(range)) {
+    return(df[df$Time < range$upper & df$Time > range$lower, ])
+  } else if (!is.null(upper) && !is.null(lower)) {
+    return(df[df$Time < upper & df$Time > lower, ])
+  } else {
+    stop("You must provide either a range variable (including upper and lower limits) or BOTH a separate upper and lower value.")
+  }
 }

@@ -13,6 +13,8 @@ calculate_forces(df, S, offset = 0, correct_lbs_to_N = TRUE)
 \item{S}{The calibration matrix}
 
 \item{offset}{offset of channel inputs from zero.}
+
+\item{correct_lbs_to_N}{multiply the resulting forces by 4.45 to convert pound forces to Newtons}
 }
 \value{
 a force_output object with forces and moments measured.

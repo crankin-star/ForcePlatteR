@@ -6,6 +6,9 @@
 \usage{
 \method{print}{au2}(x, ...)
 }
+\arguments{
+\item{x}{The au2 object to print}
+}
 \description{
 Nice printing for au2 objects
 }
