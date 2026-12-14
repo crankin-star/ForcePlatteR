@@ -10,14 +10,14 @@
 #' @export
 calculate_forces <- function(df, S, offset = 0, correct_lbs_to_N = TRUE) {
   time <- df$Time
-  df <- subset(df, select = -Time) |> as.matrix()
+  df <- as.matrix(asubset(df, select = -Time))
 
   df <- df - offset
   S <- as.matrix(S)
 
-  result <- (df %*% t(S)) |> as.data.frame()
+  result <- as.data.frame(df %*% t(S))
 
-  if (correct_lbs_to_N){
+  if (correct_lbs_to_N) {
     result <- result * 4.45
   }
 

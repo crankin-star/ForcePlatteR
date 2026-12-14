@@ -1,4 +1,3 @@
-
 # low-pass fft ------------------------------------------------------------
 
 #' Apply a low-pass Fourier filter to a vector
@@ -48,7 +47,7 @@ low_pass_fourier.default <- function(x, time, cutoff = 60) {
 #' @exportS3Method ForcePlatteR::low_pass_fourier
 low_pass_fourier.data.frame <- function(df, cutoff = 60) {
   time <- df$Time %||% df$time
-  data_cols <- df[, colnames(df) != "Time"] |> as.matrix()
+  data_cols <- as.matrix(df[, colnames(df) != "Time"])
   N <- length(time)
   f <- 1 / (time[2] - time[1])
 
@@ -63,9 +62,8 @@ low_pass_fourier.data.frame <- function(df, cutoff = 60) {
   m[idx, ] <- 0
   m[N + 1 - idx, ] <- 0
 
-  x2 <- fft(m, inverse = TRUE) |>
-    Re() |>
-    as.data.frame() / nrow(m)
+  x2 <- Re(fft(m, inverse = TRUE))
+  x2 <- as.data.frame(x2) / nrow(m)
 
   x2 <- cbind(time, x2)
 
@@ -126,7 +124,7 @@ plot.fft_filtered_df <- function(output, component = c("Fz", "Fx", "Fy", "Mz", "
 #' @param sampling_frequency frames per second on the sensor
 #' @param name description
 #' @export
-butter_filter <- function(df, sampling_frequency = 2500, frequency_cutoff = 100){
+butter_filter <- function(df, sampling_frequency = 2500, frequency_cutoff = 100) {
   # Create Butterworth filter
   bf <- signal::butter(4, frequency_cutoff / (sampling_frequency / 2), type = "low")
 

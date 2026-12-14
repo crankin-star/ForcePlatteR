@@ -129,7 +129,7 @@ point) or highlight an area. Use the buttons to the left to select mode.",
         mode = "lines",
         source = "selector"
         # marker = list(size = 5)
-      ) |>
+      ) %>%
         plotly::layout(
           title = title,
           xaxis = list(title = x),
