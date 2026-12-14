@@ -30,7 +30,7 @@ low_pass_fourier.default <- function(x, time, cutoff = 60) {
 
   output <- structure(
     x2,
-    class = "fft_filtered",
+    class = c("fft_filtered", "forces"),
     cutoff = cutoff,
     time = time
   )
@@ -71,7 +71,7 @@ low_pass_fourier.data.frame <- function(df, cutoff = 60) {
 
   output <- structure(
     x2,
-    class = c("fft_filtered_df", "data.frame"),
+    class = c("fft_filtered_df", "force_output", "data.frame"),
     cutoff = cutoff
   )
   # class(output) <- c("fft_filtered_df", "data.frame")
@@ -132,7 +132,10 @@ butter_filter <- function(df, sampling_frequency = 2500, frequency_cutoff = 100)
 
   time <- df$Time %||% df$time
   datacols <- df[, !colnames(df) %in% c("Time", "time")]
-  datacols <- lapply(datacols, \(x) as.numeric(signal::filtfilt(bf, x)))
+  datacols <- lapply(datacols, function(x) as.numeric(signal::filtfilt(bf, x)))
 
-  return(data.frame(Time = time, datacols))
+  df2 <- data.frame(Time = time, datacols)
+  class(df2) <- c("bf_filtered_df", "forces", "data.frame")
+
+  return(df2)
 }

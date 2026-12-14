@@ -1,5 +1,5 @@
 #' Use the matrix cross product to calculate forces from channel inputs and a
-#' calibration input file.
+#' calibration matrix.
 #'
 #' @param df dataframe of channel inputs (including time)
 #' @param S The calibration matrix
